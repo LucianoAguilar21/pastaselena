@@ -41,12 +41,14 @@
 - [x] Soft deletes
 - [x] Carga de pedidos estilo POS (búsqueda por nombre/código de barras)
 - [x] Cambio rápido de estado de pedido desde el detalle (click)
+- [x] Ticket/comprobante imprimible de venta (PASTAS ELENA)
 - [ ] Tests completos / pulido UI adicional
 
 ## Pasos realizados
 - 2026-12-16: Relevamiento inicial del proyecto. Confirmación de requerimientos con el usuario.
 - 2026-12-16: Creación de documento de contexto. Inicio de implementación base (roles, dominio, CRUDs, pedidos/ventas).
 - 2026-12-16: Ajustes UX pedidos: se agregó `barcode` a productos (migración + formularios + búsqueda), carga de pedidos estilo POS (buscar por nombre/código de barras y agregar con click/Enter), y cambio de estado desde detalle con un click (Pendiente -> En preparación -> Entregado -> Cancelado; cancelado pide confirmación).
+- 2026-12-18: Se agregó ticket/comprobante imprimible de venta (`/sales/{sale}/ticket`) con titular PASTAS ELENA, detalle de productos/precios/total, vendedor y pie "Gracias por su compra". Se agregaron botones de impresión en detalle de venta y pedido confirmado.
 
 ## Pendientes / próximos pasos
 - Ajustar UI/UX de carga de pedido (selector dinámico de items).

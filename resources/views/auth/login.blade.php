@@ -1,4 +1,9 @@
 <x-guest-layout>
+    <div class="mb-6">
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-950">Iniciar sesión</h1>
+        <p class="mt-1 text-sm text-slate-500">Ingresá tus credenciales para continuar.</p>
+    </div>
+
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 

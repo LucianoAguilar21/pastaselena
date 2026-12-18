@@ -1,36 +1,40 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Dashboard - Pastas Elena
-        </h2>
+        <div>
+            <p class="text-sm text-slate-500">Resumen general</p>
+            <h1 class="mt-1 text-xl font-semibold text-slate-950">Inicio</h1>
+        </div>
     </x-slot>
 
-    <div class="py-6">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
+    <div class="py-8">
+        <div class="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
             <x-flash-messages />
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <div class="text-sm text-gray-500">Pedidos pendientes</div>
-                    <div class="text-3xl font-semibold text-gray-800">{{ $pendingOrders }}</div>
+            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/80 to-white p-5">
+                    <p class="text-sm font-medium text-slate-500">Pedidos pendientes</p>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-amber-950">{{ $pendingOrders }}</p>
                 </div>
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <div class="text-sm text-gray-500">Ventas de hoy</div>
-                    <div class="text-3xl font-semibold text-gray-800">{{ $todaySales }}</div>
+                <div class="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-white p-5">
+                    <p class="text-sm font-medium text-slate-500">Ventas de hoy</p>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-emerald-950">{{ $todaySales }}</p>
                 </div>
-                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                    <div class="text-sm text-gray-500">Total vendido hoy</div>
-                    <div class="text-3xl font-semibold text-gray-800">${{ number_format($todayTotal, 2, ',', '.') }}</div>
+                <div class="rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50/80 to-white p-5">
+                    <p class="text-sm font-medium text-slate-500">Total vendido hoy</p>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-sky-950">${{ number_format($todayTotal, 2, ',', '.') }}</p>
                 </div>
             </div>
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                <p class="text-gray-700">Usá el menú superior para gestionar rubros, productos, clientes, pedidos y ventas.</p>
-                <div class="mt-4 flex flex-wrap gap-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6">
+                <div>
+                    <h2 class="text-base font-semibold text-slate-950">Acciones rápidas</h2>
+                    <p class="mt-1 text-sm text-slate-500">Comenzá una operación frecuente.</p>
+                </div>
+                <div class="mt-5 flex flex-wrap gap-3">
                     @can('orders.create')
-                    <a href="{{ route('orders.create') }}" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-500">Nuevo pedido</a>
+                    <a href="{{ route('orders.create') }}" class="inline-flex items-center rounded-lg bg-emerald-800 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-emerald-900/10 transition hover:bg-emerald-900">Nuevo pedido</a>
                     @endcan
                     @can('orders.view')
-                    <a href="{{ route('orders.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-200 border border-transparent rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-300">Ver pedidos</a>
+                    <a href="{{ route('orders.index') }}" class="inline-flex items-center rounded-lg border border-amber-200 bg-amber-50/60 px-4 py-2.5 text-sm font-semibold text-amber-950 transition hover:bg-amber-100">Ver pedidos</a>
                     @endcan
                 </div>
             </div>

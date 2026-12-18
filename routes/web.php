@@ -38,6 +38,7 @@ Route::middleware('auth')->group(function () {
     Route::patch('orders/{order}/status', OrderStatusController::class)->name('orders.status');
     Route::get('sales', [SaleController::class, 'index'])->name('sales.index')->middleware('permission:sales.view');
     Route::get('sales/{sale}', [SaleController::class, 'show'])->name('sales.show')->middleware('permission:sales.view');
+    Route::get('sales/{sale}/ticket', [SaleController::class, 'ticket'])->name('sales.ticket')->middleware('permission:sales.view');
     Route::resource('users', UserManagementController::class)->except(['show'])->middleware('role:admin');
 });
 

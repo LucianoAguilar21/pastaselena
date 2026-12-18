@@ -76,7 +76,10 @@
 
         @if($order->sale)
             <div class="bg-white shadow-sm sm:rounded-lg p-6">
-                <h3 class="font-medium text-gray-800 mb-3">Venta registrada</h3>
+                <div class="flex justify-between items-start gap-3 mb-3">
+                    <h3 class="font-medium text-gray-800">Venta registrada</h3>
+                    <a href="{{ route('sales.ticket', $order->sale) }}" target="_blank" class="inline-flex items-center px-3 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">Imprimir ticket</a>
+                </div>
                 @php($pm=['cash'=>'Efectivo','transfer'=>'Transferencia','due'=>'Debe / crédito','mixed'=>'Mixto'])
                 @php($ps=['paid'=>'Pagado','partial'=>'Parcial','due'=>'Debe'])
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">

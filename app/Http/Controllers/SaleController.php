@@ -25,4 +25,11 @@ class SaleController extends Controller
 
         return view('sales.show', compact('sale'));
     }
+
+    public function ticket(Sale $sale): View
+    {
+        $sale->load(['order.client', 'order.items', 'user', 'payments']);
+
+        return view('sales.ticket', compact('sale'));
+    }
 }

@@ -1,62 +1,62 @@
 <x-app-layout>
     <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Pedidos</h2>
+        <div class="flex items-center justify-between gap-4">
+            <div><p class="text-sm text-slate-500">Operaciones</p><h1 class="mt-1 text-xl font-semibold text-slate-950">Pedidos</h1></div>
             @can('orders.create')
-            <a href="{{ route('orders.create') }}" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">Nuevo pedido</a>
+            <a href="{{ route('orders.create') }}" class="inline-flex items-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800">Nuevo pedido</a>
             @endcan
         </div>
     </x-slot>
-    <div class="py-6"><div class="max-w-7xl mx-auto sm:px-6 lg:px-8"><div class="bg-white shadow-sm sm:rounded-lg p-6">
+    <div class="py-8"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
         <x-flash-messages />
-        <form method="GET" class="mb-4 flex flex-wrap gap-2 items-end">
-            <div><label class="block text-sm text-gray-700">Estado</label>
-                <select name="status" class="border-gray-300 rounded-md shadow-sm">
+        <form method="GET" class="flex flex-wrap gap-3 border-b border-slate-200 p-4 sm:p-5 items-end">
+            <div><label class="block text-sm font-medium text-slate-700">Estado</label>
+                <select name="status" class="mt-1 rounded-lg border-slate-300 text-sm shadow-sm focus:border-slate-500 focus:ring-slate-500">
                     <option value="">Todos</option>
                     @foreach(['pending'=>'Pendiente','in_preparation'=>'En preparación','delivered'=>'Entregado','confirmed'=>'Confirmado','cancelled'=>'Cancelado'] as $k=>$v)
                         <option value="{{ $k }}" @selected(request('status')===$k)>{{ $v }}</option>
                     @endforeach
                 </select>
             </div>
-            <div><label class="block text-sm text-gray-700">Tipo</label>
-                <select name="order_type" class="border-gray-300 rounded-md shadow-sm">
+            <div><label class="block text-sm font-medium text-slate-700">Tipo</label>
+                <select name="order_type" class="mt-1 rounded-lg border-slate-300 text-sm shadow-sm focus:border-slate-500 focus:ring-slate-500">
                     <option value="">Todos</option>
                     <option value="pickup" @selected(request('order_type')==='pickup')>Retiro</option>
                     <option value="delivery" @selected(request('order_type')==='delivery')>Envío</option>
                 </select>
             </div>
-            <button class="px-4 py-2 bg-gray-200 rounded-md text-sm">Filtrar</button>
+            <button class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Filtrar</button>
         </form>
-        <table class="min-w-full text-sm">
-            <thead><tr class="text-left border-b">
-                <th class="py-2">#</th><th class="py-2">Cliente</th><th class="py-2">Tipo</th><th class="py-2">Estado</th><th class="py-2">Total</th><th class="py-2">Fecha</th><th class="py-2">Acciones</th>
+        <div class="overflow-x-auto"><table class="min-w-full text-sm">
+            <thead><tr class="border-b border-slate-200 bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <th class="px-5 py-3">#</th><th class="px-5 py-3">Cliente</th><th class="px-5 py-3">Tipo</th><th class="px-5 py-3">Estado</th><th class="px-5 py-3">Total</th><th class="px-5 py-3">Fecha</th><th class="px-5 py-3 text-right">Acciones</th>
             </tr></thead>
             <tbody>
             @forelse($orders as $order)
-                <tr class="border-b">
-                    <td class="py-2">{{ $order->id }}</td>
-                    <td class="py-2">{{ $order->client?->name ?? 'Consumidor Final' }}</td>
-                    <td class="py-2">{{ $order->order_type === 'delivery' ? 'Envío' : 'Retiro' }}</td>
-                    <td class="py-2">
+                <tr class="border-b border-slate-100 hover:bg-slate-50/70">
+                    <td class="px-5 py-4 text-slate-500">{{ $order->id }}</td>
+                    <td class="px-5 py-4 font-medium text-slate-900">{{ $order->client?->name ?? 'Consumidor Final' }}</td>
+                    <td class="px-5 py-4 text-slate-600">{{ $order->order_type === 'delivery' ? 'Envío' : 'Retiro' }}</td>
+                    <td class="px-5 py-4 text-slate-600">
                         @php($labels=['pending'=>'Pendiente','in_preparation'=>'En preparación','delivered'=>'Entregado','confirmed'=>'Confirmado','cancelled'=>'Cancelado'])
                         {{ $labels[$order->status] ?? $order->status }}
                     </td>
-                    <td class="py-2">${{ number_format($order->total, 2, ',', '.') }}</td>
-                    <td class="py-2">{{ $order->created_at->format('d/m/Y H:i') }}</td>
-                    <td class="py-2 flex gap-2">
+                    <td class="px-5 py-4 font-medium text-slate-900">${{ number_format($order->total, 2, ',', '.') }}</td>
+                    <td class="px-5 py-4 text-slate-600">{{ $order->created_at->format('d/m/Y H:i') }}</td>
+                    <td class="px-5 py-4"><div class="flex justify-end gap-3">
                         <a class="text-indigo-600" href="{{ route('orders.show', $order) }}">Ver</a>
                         @can('orders.update')
                             @if($order->status !== 'confirmed')
                             <a class="text-amber-600" href="{{ route('orders.edit', $order) }}">Editar</a>
                             @endif
                         @endcan
-                    </td>
+                    </div></td>
                 </tr>
             @empty
                 <tr><td class="py-4" colspan="7">No hay pedidos.</td></tr>
             @endforelse
             </tbody>
-        </table>
-        <div class="mt-4">{{ $orders->links() }}</div>
+        </table></div>
+        <div class="border-t border-slate-100 px-5 py-4">{{ $orders->links() }}</div>
     </div></div></div>
 </x-app-layout>

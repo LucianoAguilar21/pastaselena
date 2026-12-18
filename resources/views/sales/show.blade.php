@@ -1,5 +1,12 @@
 <x-app-layout>
-    <x-slot name="header"><h2 class="font-semibold text-xl text-gray-800 leading-tight">Venta #{{ $sale->id }}</h2></x-slot>
+    <x-slot name="header">
+        <div class="flex justify-between items-center gap-3">
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Venta #{{ $sale->id }}</h2>
+            <a href="{{ route('sales.ticket', $sale) }}" target="_blank" class="inline-flex items-center px-4 py-2 bg-gray-800 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700">
+                Imprimir ticket
+            </a>
+        </div>
+    </x-slot>
     <div class="py-6"><div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-4">
         <div class="bg-white shadow-sm sm:rounded-lg p-6">
             @php($pm=['cash'=>'Efectivo','transfer'=>'Transferencia','due'=>'Debe / crédito','mixed'=>'Mixto'])
